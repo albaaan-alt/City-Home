@@ -1,0 +1,40 @@
+
+<!doctype html>
+<html lang="sq">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>City Home – Demo</title>
+<style>
+*{box-sizing:border-box}body{font:16px system-ui;background:#eef3f0;color:#203b33;margin:0}main{max-width:720px;margin:auto;padding:18px}header{background:#173d35;color:white;padding:25px;border-radius:18px}h1{margin:0}small{color:#64766d}header small{color:#c6ddd2}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}button{font:inherit;border:0;border-radius:10px;padding:13px 5px;background:white;color:#173d35;cursor:pointer}button.active{background:#173d35;color:white}section,article{background:white;border-radius:14px;padding:18px;margin-bottom:12px}h2,h3{margin-top:0}strong.big{font-size:36px;color:#287452}p{line-height:1.5}progress{width:100%;accent-color:#287452}.line{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #eee;padding:12px 0}footer{text-align:center;padding:12px}details{padding:12px 0;border-bottom:1px solid #ddd}summary{cursor:pointer}input,textarea{width:100%;padding:10px;margin:8px 0;font:inherit}
+</style>
+<main>
+<header>
+<h1>CITY HOME</h1>
+<p>Portali i banorëve · 39 shtëpi</p>
+<small>DEMO – Të gjitha shifrat dhe statuset janë ilustruese.</small>
+</header>
+<nav id="nav"></nav>
+<div id="view"></div>
+<footer><small>Transparencë · Bashkëpunim · Siguri<br>Prototip demonstrues, pa të dhëna reale ose llogari aktive.</small></footer>
+</main>
+<script>
+const pages={
+"Kryefaqja":`<section><small>Gjendja e fondit</small><br><strong class="big">13.800 €</strong><div class="line"><span>Kontributet</span><b>15.000 €</b></div><div class="line"><span>Shpenzimet</span><b>1.200 €</b></div><p>30 nga 39 shtëpi kanë paguar</p><progress value="30" max="39"></progress></section><section><h2>Prioritetet</h2><p>🛡️ Siguria – rrethojat, porta, kamerat</p><p>🧹 Pastërtia dhe mirëmbajtja</p><p>💡 Ndriçimi</p><p>🌳 Gjelbërimi</p></section>`,
+"Financat":`<section><h2>Pasqyra financiare</h2>${[['Buxheti i synuar','19.500 €'],['Pagesat e pranuara','15.000 €'],['Pagesat e mbetura','4.500 €'],['Shpenzimet','1.200 €'],['Gjendja e fondit','13.800 €']].map(x=>'<div class="line"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join('')}<p>Kontributi: 500 € për shtëpi.</p></section>`,
+"Projektet":`<section><h2>Projektet</h2>${[['Rrethojat','6.500 €','Në shqyrtim',25],['Porta automatike','3.500 €','Planifikuar',0],['Kamerat','2.800 €','Në shqyrtim',15],['Ndriçimi','1.200 €','Përfunduar',100]].map(x=>'<details><summary><b>'+x[0]+'</b> · '+x[1]+'</summary><p>'+x[2]+' · '+x[3]+'%</p><progress value="'+x[3]+'" max="100"></progress><p>Ofertat, afatet dhe përgjegjësit do të dokumentohen këtu.</p></details>').join('')}</section>`,
+"Këshilli":`<section><h2>Këshilli i lagjes</h2><p>Strukturë e propozuar, ende e pamiratuar.</p><h3>Koordinatori</h3><p>Organizimi dhe zbatimi i vendimeve.</p><h3>Financat</h3><p>Buxheti, pagesat dhe raportimi.</p><h3>Operacionet</h3><p>Siguria, projektet dhe mirëmbajtja.</p></section>`,
+"Vendimet":`<section><h2>Shembull votimi</h2><h3>Investimi në rrethojat – 6.500 €</h3><p>Pro: 25 · Kundër: 3 · Pa votuar: 11</p><progress value="25" max="39"></progress><p>Rregullat e votimit do të përcaktohen pas konsultimit juridik. Ky nuk është votim real.</p></section>`,
+"Dokumentet":`<section><h2>Arkiva e lagjes</h2>${['Rregullorja','Buxheti vjetor 2027','Procesverbalet','Ofertat','Faturat dhe kontratat','Raportet mujore'].map(x=>'<div class="line">📄 '+x+'<small>Dosje e propozuar</small></div>').join('')}</section>`};
+function show(k){
+document.getElementById('view').innerHTML=pages[k];
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.textContent===k))
+}
+Object.keys(pages).forEach(k=>{
+let b=document.createElement('button');
+b.textContent=k;
+b.onclick=()=>show(k);
+document.getElementById('nav').appendChild(b)
+});
+show('Kryefaqja');
+</script>
+</html>
